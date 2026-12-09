@@ -15,8 +15,8 @@
 # =====================================================================
 
 # --- kube-apiserver + kube-log-runner (/go-runner) ---------------------------------------------------------------------
-FROM golang:1.26.11-bookworm@sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0 AS build
-ARG SOURCE_DATE_EPOCH=1796206164
+FROM golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff AS build
+ARG SOURCE_DATE_EPOCH=1796833259
 WORKDIR /k8s
 COPY vendored/kubeapiserver-src/ .
 ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS=-buildvcs=false GOPROXY=off
@@ -33,19 +33,19 @@ RUN V=v1.36.6 C=1b2171b110bb2a2542e1322035c6583ec86eb976 D=2026-10-27T12:02:52Z 
       ./cmd/kube-apiserver ./staging/src/k8s.io/component-base/logs/kube-log-runner && \
     /out/kube-apiserver --version | grep -qx 'Kubernetes v1.36.6' && \
     for b in /out/kube-apiserver /out/kube-log-runner; do v=$(go version "$b" | awk '{print $2}'); \
-      [ "$v" = go1.26.11 ] || { echo "$b was built with '$v', not go1.26.11 (the pin manifest's toolchain)" >&2; exit 1; }; done && \
+      [ "$v" = go1.26.12 ] || { echo "$b was built with '$v', not go1.26.12 (the pin manifest's toolchain)" >&2; exit 1; }; done && \
     { x=$(go version -m /out/kube-apiserver | awk '$1 == "dep" && $2 == "golang.org/x/net" {print $3}'); \
       [ -n "$x" ] && [ "$(printf '%s\n%s\n' "$x" v0.62.0 | sort -V | head -n1)" = v0.62.0 ] || \
         { echo "/out/kube-apiserver links golang.org/x/net ${x:-(none)}, below its v0.62.0 floor" >&2; exit 1; }; }
 
 # --- rs-probe: the health-check helper (standard library only, from the kit's rs-probe.go) ----------------------------
-FROM golang:1.26.11-bookworm@sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0 AS build_rs_probe
+FROM golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff AS build_rs_probe
 WORKDIR /probe
 COPY rs-probe.go main.go
 COPY rs-probe.mod go.mod
 ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off
 RUN go build -trimpath -ldflags='-s -w' -o /rs-probe . && \
-    [ "$(go version /rs-probe | awk '{print $2}')" = go1.26.11 ]
+    [ "$(go version /rs-probe | awk '{print $2}')" = go1.26.12 ]
 
 # --- cap_net_bind_service, as upstream's kube-apiserver Dockerfile applies it (so a non-root server may bind <1024) ---
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS setcap
@@ -76,7 +76,7 @@ RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs \
            /var/cache/ldconfig/aux-cache /var/cache/fontconfig
 # Reproducibility: /etc/shadow field 3 is days-since-epoch AT BUILD TIME, so it is frozen to SOURCE_DATE_EPOCH.
 # ARG, never ENV: an ENV would persist into the image config and change the digest.
-ARG SOURCE_DATE_EPOCH=1796206164
+ARG SOURCE_DATE_EPOCH=1796833259
 # kube (uid/gid 999) is the default user; kube-apiserver needs nothing it owns (kubeadm mounts its PKI and config).
 RUN groupadd -g 999 kube && useradd -r -u 999 -g kube -d /nonexistent -M -s /usr/sbin/nologin kube && \
     : "${SOURCE_DATE_EPOCH:?SOURCE_DATE_EPOCH must be set for a reproducible build}" && \
@@ -94,7 +94,7 @@ LABEL org.opencontainers.image.licenses="Apache-2.0"
 LABEL org.opencontainers.image.title="kube-apiserver"
 LABEL org.opencontainers.image.description="kube-apiserver v1.36.6 built from source for kubeadm clusters: the Kubernetes API server image, non-root by default, root only where the kubeadm static Pod sets it."
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/kubeapiserver"
-LABEL org.opencontainers.image.version="v1.36.6-CE-ubuntu24.04-r6"
+LABEL org.opencontainers.image.version="v1.36.6-CE-ubuntu24.04-r7"
 LABEL org.opencontainers.image.revision="1b2171b110bb2a2542e1322035c6583ec86eb976"
 LABEL readystack.upstream.source="https://github.com/kubernetes/kubernetes"
 LABEL org.opencontainers.image.url="https://readystack.dev/products/kubeapiserver"
