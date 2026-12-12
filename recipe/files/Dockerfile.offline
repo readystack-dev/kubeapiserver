@@ -16,7 +16,7 @@
 
 # --- kube-apiserver + kube-log-runner (/go-runner) ---------------------------------------------------------------------
 FROM golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff AS build
-ARG SOURCE_DATE_EPOCH=1796833259
+ARG SOURCE_DATE_EPOCH=1797071052
 WORKDIR /k8s
 COPY vendored/kubeapiserver-src/ .
 ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS=-buildvcs=false GOPROXY=off
@@ -76,7 +76,7 @@ RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs \
            /var/cache/ldconfig/aux-cache /var/cache/fontconfig
 # Reproducibility: /etc/shadow field 3 is days-since-epoch AT BUILD TIME, so it is frozen to SOURCE_DATE_EPOCH.
 # ARG, never ENV: an ENV would persist into the image config and change the digest.
-ARG SOURCE_DATE_EPOCH=1796833259
+ARG SOURCE_DATE_EPOCH=1797071052
 # kube (uid/gid 999) is the default user; kube-apiserver needs nothing it owns (kubeadm mounts its PKI and config).
 RUN groupadd -g 999 kube && useradd -r -u 999 -g kube -d /nonexistent -M -s /usr/sbin/nologin kube && \
     : "${SOURCE_DATE_EPOCH:?SOURCE_DATE_EPOCH must be set for a reproducible build}" && \
@@ -94,7 +94,7 @@ LABEL org.opencontainers.image.licenses="Apache-2.0"
 LABEL org.opencontainers.image.title="kube-apiserver"
 LABEL org.opencontainers.image.description="kube-apiserver v1.36.6 built from source for kubeadm clusters: the Kubernetes API server image, non-root by default, root only where the kubeadm static Pod sets it."
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/kubeapiserver"
-LABEL org.opencontainers.image.version="v1.36.6-CE-ubuntu24.04-r7"
+LABEL org.opencontainers.image.version="v1.36.6-CE-ubuntu24.04-r8"
 LABEL org.opencontainers.image.revision="1b2171b110bb2a2542e1322035c6583ec86eb976"
 LABEL readystack.upstream.source="https://github.com/kubernetes/kubernetes"
 LABEL org.opencontainers.image.url="https://readystack.dev/products/kubeapiserver"
