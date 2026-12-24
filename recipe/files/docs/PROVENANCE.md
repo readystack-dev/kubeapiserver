@@ -1,4 +1,4 @@
-# Provenance — kube-apiserver (`v1.36.6-CE-ubuntu24.04-r10`)
+# Provenance — kube-apiserver (`v1.36.6-CE-ubuntu24.04-r11`)
 
 Every item below is copied from a record in this archive; the record is named in brackets.
 
@@ -13,18 +13,18 @@ Every item below is copied from a record in this archive; the record is named in
 
 - Method: `source-rebuild-go`; base image `ubuntu:24.04`
 - Compiled with `--network=none` from vendored source, dependencies and base images; BuildKit pinned to `moby/buildkit:v0.31.2` (shipped in `toolchain/`).
-- SOURCE_DATE_EPOCH: `1797617050` [`SOURCE_DATE_EPOCH.txt`]
+- SOURCE_DATE_EPOCH: `1798106671` [`SOURCE_DATE_EPOCH.txt`]
 - Frozen inputs: [`docs/provenance/FREEZE_MANIFEST.json`], build recipe: [`docs/provenance/BUILD_RECIPE.json`].
 
 ## Output
 
-- Published image: `readystack/kubeapiserver:v1.36.6-CE-ubuntu24.04-r10` — index digest `sha256:84d85c6ba9771a3bb9bf3b3883c04e59833878f62d2b96a37db9b192780f0c6a` [`docs/provenance/LOCKED_DIGEST.txt`]
-- linux/amd64 image digest `sha256:875d35075cde2e60cac1d0bfa3162039d0a04d321e492fa0821f31222c9e30b0` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
+- Published image: `readystack/kubeapiserver:v1.36.6-CE-ubuntu24.04-r11` — index digest `sha256:041a59314f5ebbe44f3756c59df73d3ecbf1c44beb935954ea94f859107a7720` [`docs/provenance/LOCKED_DIGEST.txt`]
+- linux/amd64 image digest `sha256:6ac7e18b897192cf84b4fca5787f716d44c19bac30710efd6e63aaaa9fa49f6f` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
 
 ## Attestations and signature
 
 - SBOM + SLSA provenance attached to the image: attached: an SPDX SBOM and SLSA v1 provenance [`docs/provenance/SCOUT_VERDICT.json`]
-- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/kubeapiserver:v1.36.6-CE-ubuntu24.04-r10`
+- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/kubeapiserver:v1.36.6-CE-ubuntu24.04-r11`
 
 ## Pinned inputs, and why
 
@@ -32,5 +32,5 @@ Every item below is copied from a record in this archive; the record is named in
 
 ## Build trail
 
-- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-kubeapiserver-v1.36.6-CE-ubuntu24.04-r10.trail.json`, published beside this archive and signed with the release key (`ReadyStack-kubeapiserver-v1.36.6-CE-ubuntu24.04-r10.trail.json.sigstore`), and readable at https://readystack.dev/products/kubeapiserver/trail/v1.36.6-CE-ubuntu24.04-r10.
+- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-kubeapiserver-v1.36.6-CE-ubuntu24.04-r11.trail.json`, published beside this archive and signed with the release key (`ReadyStack-kubeapiserver-v1.36.6-CE-ubuntu24.04-r11.trail.json.sigstore`), and readable at https://readystack.dev/products/kubeapiserver/trail/v1.36.6-CE-ubuntu24.04-r11.
 

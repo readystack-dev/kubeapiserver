@@ -1,6 +1,6 @@
-# Build kit for `readystack/kubeapiserver:v1.36.6-CE-ubuntu24.04-r10`
+# Build kit for `readystack/kubeapiserver:v1.36.6-CE-ubuntu24.04-r11`
 
-This archive rebuilds the linux/amd64 image `readystack/kubeapiserver:v1.36.6-CE-ubuntu24.04-r10` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:875d35075cde2e60cac1d0bfa3162039d0a04d321e492fa0821f31222c9e30b0` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
+This archive rebuilds the linux/amd64 image `readystack/kubeapiserver:v1.36.6-CE-ubuntu24.04-r11` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:6ac7e18b897192cf84b4fca5787f716d44c19bac30710efd6e63aaaa9fa49f6f` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
 
 Every release of this kit, its recipe and its defect issues are published at https://github.com/readystack-dev/kubeapiserver; the product page is https://readystack.dev/products/kubeapiserver.
 
@@ -9,8 +9,8 @@ Every release of this kit, its recipe and its defect issues are published at htt
 You need linux/amd64 Docker with `buildx` 0.30 or later, `jq` and `tar` (docs/REBUILD.md lists the rest, if any, and the hardware ReadyStack used).
 
 ```
-tar -xpzf ReadyStack-kubeapiserver-v1.36.6-CE-ubuntu24.04-r10.tar.gz    # -p keeps each file's mode
-cd v1.36.6-CE-ubuntu24.04-r10
+tar -xpzf ReadyStack-kubeapiserver-v1.36.6-CE-ubuntu24.04-r11.tar.gz    # -p keeps each file's mode
+cd v1.36.6-CE-ubuntu24.04-r11
 ./BUILD_OFFLINE.sh            # builds with the network off, from this archive alone
 ./VERIFY_OFFLINE.sh           # compares the rebuilt digest with the published one, then checks the image
 ```
@@ -25,8 +25,8 @@ ReadyStack signs this archive's `rebuild.json` with its release key once the fin
 
 ```
 curl -fsSLo ../cosign.pub https://readystack.dev/keys/cosign.pub
-curl -fsSLo ../ReadyStack-kubeapiserver-v1.36.6-CE-ubuntu24.04-r10.rebuild.json.sigstore https://readystack.dev/api/kit/kubeapiserver/v1.36.6-CE-ubuntu24.04-r10/files/ReadyStack-kubeapiserver-v1.36.6-CE-ubuntu24.04-r10.rebuild.json.sigstore
-python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-kubeapiserver-v1.36.6-CE-ubuntu24.04-r10.rebuild.json.sigstore
+curl -fsSLo ../ReadyStack-kubeapiserver-v1.36.6-CE-ubuntu24.04-r11.rebuild.json.sigstore https://readystack.dev/api/kit/kubeapiserver/v1.36.6-CE-ubuntu24.04-r11/files/ReadyStack-kubeapiserver-v1.36.6-CE-ubuntu24.04-r11.rebuild.json.sigstore
+python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-kubeapiserver-v1.36.6-CE-ubuntu24.04-r11.rebuild.json.sigstore
 ```
 
 `validate` needs Python 3 and cosign. Without building anything it checks the signature over `rebuild.json`, every file's checksum, the tree hash over every file's path, mode and content, each base image layout's digest and the builder archive. `verify`, with the same arguments, also rebuilds with the builder's network egress blocked and exits 0 only when the rebuilt digest is the published one (docs/REBUILD.md).
